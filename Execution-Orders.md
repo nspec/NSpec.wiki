@@ -42,7 +42,7 @@ using NSpecBug;
 
 namespace NSpecBugTests
 {
-    abstract class common : nspec
+    abstract class common : nspec //this line can be either abstract class, or just class
     {
         public static string order = "\n\n";
 
