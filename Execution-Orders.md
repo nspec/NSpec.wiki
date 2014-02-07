@@ -8,38 +8,6 @@ using System.Text;
 using NSpec;
 using NSpecBug;
 
-//output for class      output for abstract class
-//common: before all    common: before all 
-//child: before all     child: before all  
-//common: before each   common: before each 
-//child: before each    child: before each 
-//it works 1            it works 1    
-//child: after each     child: after each  
-//common: after each    common: after each 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//it works 2            it works 2    
-//child: after each     child: after each  
-//common: after each    common: after each 
-//nested: before all    nested: before all 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//nested: before each   nested: before each 
-//it works 3            it works 3    
-//nested: after each    nested: after each 
-//child: after each     child: after each  
-//common: after each    common: after each 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//nested: before each   nested: before each 
-//it works 4            it works 4    
-//nested: after each    nested: after each 
-//child: after each     child: after each  
-//common: after each    common: after each 
-//nested: after all     nested: after all  
-//child: after all      child: after all   
-//common: after all     common: after all  
-
 namespace NSpecBugTests
 {
     abstract class common : nspec //this line can be either abstract class, or just class
@@ -121,4 +89,40 @@ namespace NSpecBugTests
         }
     }
 }
+</pre>
+
+And the output for the spec above:
+
+<pre>
+//output for class      output for abstract class
+//common: before all    common: before all 
+//child: before all     child: before all  
+//common: before each   common: before each 
+//child: before each    child: before each 
+//it works 1            it works 1    
+//child: after each     child: after each  
+//common: after each    common: after each 
+//common: before each   common: before each 
+//child: before each    child: before each 
+//it works 2            it works 2    
+//child: after each     child: after each  
+//common: after each    common: after each 
+//nested: before all    nested: before all 
+//common: before each   common: before each 
+//child: before each    child: before each 
+//nested: before each   nested: before each 
+//it works 3            it works 3    
+//nested: after each    nested: after each 
+//child: after each     child: after each  
+//common: after each    common: after each 
+//common: before each   common: before each 
+//child: before each    child: before each 
+//nested: before each   nested: before each 
+//it works 4            it works 4    
+//nested: after each    nested: after each 
+//child: after each     child: after each  
+//common: after each    common: after each 
+//nested: after all     nested: after all  
+//child: after all      child: after all   
+//common: after all     common: after all  
 </pre>
