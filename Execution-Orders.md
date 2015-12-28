@@ -1,6 +1,6 @@
 NSpec's Execution Order Demonstration. Visit http://nspec.org for full docs about NSpec (this wiki entry was created to help visualize the execution order of inherited and abstract classes)
 
-<pre>
+```c#
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ using NSpecBug;
 
 namespace NSpecBugTests
 {
-    abstract class common : nspec //this line can be either abstract class, or just class
+    abstract class common : nspec // this can be either an abstract class, or just a class
     {
         public static string order = "\n\n";
 
@@ -89,7 +89,7 @@ namespace NSpecBugTests
         }
     }
 }
-</pre>
+```
 
 And the output for the spec above:
 
