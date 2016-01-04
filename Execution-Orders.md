@@ -1,91 +1,131 @@
-NSpec's Execution Order Demonstration. Visit http://nspec.org for full docs about NSpec (this wiki entry was created to help visualize the execution order of inherited and abstract classes)
+NSpec's Execution Order Demonstration. Visit http://nspec.org for full docs about NSpec. This wiki entry was created to help visualize the execution order of inherited and abstract classes, as well as that of `before/afterAll` methods and sub-contexts.
 
 ```c#
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using NSpec;
-using NSpecBug;
+using System;
 
-namespace NSpecBugTests
+namespace NSpecExecutionOrder
 {
-    abstract class common : nspec // this can be either an abstract class, or just a class
+    abstract class parent_class : nspec // this can be either an abstract class, or just a class
     {
+        public const int indentSize = 3;
         public static string order = "\n\n";
+        public static int indent = 0;
 
         void Print(string s)
         {
             Console.WriteLine(s);
         }
 
+        protected void Increase(string s)
+        {
+            Write(s);
+            indent += indentSize;
+        }
+
+        protected void Decrease(string s)
+        {
+            indent -= indentSize;
+            Write(s);
+        }
+
+        protected void Write(string s)
+        {
+            order += s.PadLeft(s.Length + indent);
+        }
+
         void before_all()
         {
-            order += "common: before all\n";
+            Increase("parent: before all\n");
         }
 
         void before_each()
         {
-            order += "common: before each\n";
+            Increase("parent: before each\n");
         }
 
-        void after_each() 
+        void it_works_parent_1()
         {
-            order += "common: after each\n";
+            Write("parent: it works 1\n");
         }
 
-        void after_all() 
+        void it_works_parent_2()
         {
-            order += "common: after all\n";
-            Print(order);
-        }
-    }
-
-    class describe_Bug : common
-    {
-        void before_all() 
-        {
-            order += "child: before all\n";
-        }
-
-        void before_each()
-        {
-            order += "child: before each\n";
-        }
-
-        void it_works_1()
-        {
-            order += "it works 1\n";
-        }
-
-        void it_works_2()
-        {
-            order += "it works 2\n";
-        }
-
-        void describe_nesting()
-        {
-            beforeAll = () => order += "nested: before all\n";
-
-            before = () => order += "nested: before each\n";
-
-            it["it works here 3"] = () => order += "it works 3\n";
-
-            it["it works here 4"] = () => order += "it works 4\n";
-
-            after = () => order += "nested: after each\n";
-
-            afterAll = () => order += "nested: after all\n";
+            Write("parent: it works 2\n");
         }
 
         void after_each()
         {
-            order += "child: after each\n";
+            Decrease("parent: after each\n");
         }
 
         void after_all()
         {
-            order += "child: after all\n";
+            Decrease("parent: after all\n");
+            Print(order);
+        }
+    }
+
+    class child_class : parent_class
+    {
+        void before_all()
+        {
+            Increase("child: before all\n");
+        }
+
+        void before_each()
+        {
+            Increase("child: before each\n");
+        }
+
+        void it_works_child_3()
+        {
+            Write("child: it works 3\n");
+        }
+
+        void it_works_child_4()
+        {
+            Write("child: it works 4\n");
+        }
+
+        void after_each()
+        {
+            Decrease("child: after each\n");
+        }
+
+        void after_all()
+        {
+            Decrease("child: after all\n");
+        }
+
+        void method_level_context()
+        {
+            beforeAll = () => Increase("method: before all\n");
+
+            before = () => Increase("method: before each\n");
+
+            it["it works method 5"] = () => Write("method: it works 5\n");
+
+            it["it works method 6"] = () => Write("method: it works 6\n");
+
+            after = () => Decrease("method: after each\n");
+
+            afterAll = () => Decrease("method: after all\n");
+
+            context["sub context"] = () =>
+            {
+                beforeAll = () => Increase("sub: before all\n");
+
+                before = () => Increase("sub: before each\n");
+
+                it["it works sub 7"] = () => Write("sub: it works 7 \n");
+
+                it["it works sub 8"] = () => Write("sub: it works 8 \n");
+
+                after = () => Decrease("sub: after each\n");
+
+                afterAll = () => Decrease("sub: after all\n");
+            };
         }
     }
 }
@@ -94,35 +134,64 @@ namespace NSpecBugTests
 And the output for the spec above:
 
 <pre>
-//output for class      output for abstract class
-//common: before all    common: before all 
-//child: before all     child: before all  
-//common: before each   common: before each 
-//child: before each    child: before each 
-//it works 1            it works 1    
-//child: after each     child: after each  
-//common: after each    common: after each 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//it works 2            it works 2    
-//child: after each     child: after each  
-//common: after each    common: after each 
-//nested: before all    nested: before all 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//nested: before each   nested: before each 
-//it works 3            it works 3    
-//nested: after each    nested: after each 
-//child: after each     child: after each  
-//common: after each    common: after each 
-//common: before each   common: before each 
-//child: before each    child: before each 
-//nested: before each   nested: before each 
-//it works 4            it works 4    
-//nested: after each    nested: after each 
-//child: after each     child: after each  
-//common: after each    common: after each 
-//nested: after all     nested: after all  
-//child: after all      child: after all   
-//common: after all     common: after all  
+parent: before all
+   child: before all
+      parent: before each
+         child: before each
+            parent: it works 1
+         child: after each
+      parent: after each
+      parent: before each
+         child: before each
+            parent: it works 2
+         child: after each
+      parent: after each
+      parent: before each
+         child: before each
+            child: it works 3
+         child: after each
+      parent: after each
+      parent: before each
+         child: before each
+            child: it works 4
+         child: after each
+      parent: after each
+      method: before all
+         parent: before each
+            child: before each
+               method: before each
+                  method: it works 5
+               method: after each
+            child: after each
+         parent: after each
+         parent: before each
+            child: before each
+               method: before each
+                  method: it works 6
+               method: after each
+            child: after each
+         parent: after each
+         sub: before all
+            parent: before each
+               child: before each
+                  method: before each
+                     sub: before each
+                        sub: it works 7
+                     sub: after each
+                  method: after each
+               child: after each
+            parent: after each
+            parent: before each
+               child: before each
+                  method: before each
+                     sub: before each
+                        sub: it works 8
+                     sub: after each
+                  method: after each
+               child: after each
+            parent: after each
+         sub: after all
+      method: after all
+   child: after all
+parent: after all
 </pre>
