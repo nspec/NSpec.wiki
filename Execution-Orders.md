@@ -1,5 +1,6 @@
 NSpec's Execution Order Demonstration. Visit http://nspec.org for full docs about NSpec. This wiki entry was created to help visualize the execution order of inherited and abstract classes, as well as that of `before/afterAll` methods and sub-contexts.
 
+
 ```c#
 using NSpec;
 using System;
@@ -132,7 +133,7 @@ namespace NSpecExecutionOrder
 }
 ```
 
-And the output for the spec above:
+And the output for the spec above. Take note, NSpec follows the RSpec convention of executing `beforeAll` blocks prior to executing `beforeEach` blocks when building a test context. This can be seen in the output where the `child: before all` block is executed prior to the `parent: before each` block.
 
 <pre>
 parent: before all
