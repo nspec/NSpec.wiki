@@ -6,7 +6,8 @@ using System;
 
 namespace NSpecExecutionOrder
 {
-    abstract class parent_class : nspec // this can be either an abstract class, or just a class
+    // this can be either an abstract class, or just a class
+    abstract class parent_class : nspec
     {
         public const int indentSize = 3;
         public static string order = "\n\n";
