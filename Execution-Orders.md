@@ -45,6 +45,11 @@ namespace NSpecExecutionOrder
             Write("parent: before each\n");
         }
 
+        void act_each()
+        {
+            Write("parent: act each\n");
+        }
+
         void it_works_parent_1()
         {
             Write("parent: it works 1\n");
@@ -79,6 +84,11 @@ namespace NSpecExecutionOrder
             Write("child: before each\n");
         }
 
+        void act_each()
+        {
+            Write("child: act each\n");
+        }
+
         void it_works_child_3()
         {
             Write("child: it works 3\n");
@@ -105,6 +115,8 @@ namespace NSpecExecutionOrder
 
             before = () => Write("method: before each\n");
 
+            act = () => Write("method: act each\n");
+
             it["it works method 5"] = () => Write("method: it works 5\n");
 
             it["it works method 6"] = () => Write("method: it works 6\n");
@@ -118,6 +130,8 @@ namespace NSpecExecutionOrder
                 beforeAll = () => Increase("sub: before all\n");
 
                 before = () => Write("sub: before each\n");
+
+                act = () => Write("sub: act each\n");
 
                 it["it works sub 7"] = () => Write("sub: it works 7 \n");
 
@@ -139,24 +153,32 @@ parent: before all
    child: before all
       parent: before each
       child: before each
+      parent: act each
+      child: act each
       parent: it works 1
       child: after each
       parent: after each
 
       parent: before each
       child: before each
+      parent: act each
+      child: act each
       parent: it works 2
       child: after each
       parent: after each
 
       parent: before each
       child: before each
+      parent: act each
+      child: act each
       child: it works 3
       child: after each
       parent: after each
 
       parent: before each
       child: before each
+      parent: act each
+      child: act each
       child: it works 4
       child: after each
       parent: after each
@@ -165,6 +187,9 @@ parent: before all
          parent: before each
          child: before each
          method: before each
+         parent: act each
+         child: act each
+         method: act each
          method: it works 5
          method: after each
          child: after each
@@ -173,6 +198,9 @@ parent: before all
          parent: before each
          child: before each
          method: before each
+         parent: act each
+         child: act each
+         method: act each
          method: it works 6
          method: after each
          child: after each
@@ -183,6 +211,10 @@ parent: before all
             child: before each
             method: before each
             sub: before each
+            parent: act each
+            child: act each
+            method: act each
+            sub: act each
             sub: it works 7
             sub: after each
             method: after each
@@ -193,6 +225,10 @@ parent: before all
             child: before each
             method: before each
             sub: before each
+            parent: act each
+            child: act each
+            method: act each
+            sub: act each
             sub: it works 8
             sub: after each
             method: after each
